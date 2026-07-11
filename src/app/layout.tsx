@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Manrope } from "next/font/google";
 import "./globals.css";
+import ChatWidget from "@/components/ChatWidget";
 
 export const sora = Sora({
   subsets: ["latin"],
@@ -27,7 +28,10 @@ export default function RootLayout({
       lang="en"
       className={`${sora.variable} ${manrope.variable} antialiased`}
     >
-      <body className="font-body text-foreground bg-background">{children}</body>
+      <body className="font-body text-foreground bg-background">
+        {children}
+        <ChatWidget />
+      </body>
     </html>
   );
 }
